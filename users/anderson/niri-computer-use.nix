@@ -1,7 +1,7 @@
-# niri-computer-use (github.com/quanchobi/niri-computer-use, the fork with
-# background desktops): the CLI, its MCP server for omp, the skill that drives
-# it, and the policy file. Agents get a background desktop, a nested niri on a
-# workspace of its own, so they never touch the live desktop.
+# niri-computer-use (github.com/ayagmar/niri-computer-use): the CLI, its MCP
+# server for omp, the skill that drives it, and the policy file. Agents get a
+# background desktop, a nested niri on a workspace of its own, so they never
+# touch the live desktop.
 #
 # niri's config (not managed here) must end with `include "niri-computer-use.kdl"`
 # and should bind the stop key to ~/.nix-profile/bin/niri-computer-use stop.

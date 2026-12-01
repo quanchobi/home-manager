@@ -126,7 +126,7 @@ config includes, so hostnames stay out of this public repo.
 - **niri-computer-use runs agents in a background desktop.** The policy file
   turns on `[background]` with the host bus (snap FreeCAD dies on a private
   one) and launch presets for `freecad`, `lichii`, `blender` and
-  `orca-slicer`. It comes from the fork's flake, built
+  `orca-slicer`. It comes from upstream's flake, built
   against `nixpkgs-unstable` for Rust 1.99. niri's own config isn't managed
   here: it must end with `include "niri-computer-use.kdl"`, and should bind the
   stop key to `~/.nix-profile/bin/niri-computer-use stop`.
@@ -162,5 +162,5 @@ CI (`.github/workflows/check.yml`) runs `nix flake check` and builds every
 [quanchobi/nixvim]: https://github.com/quanchobi/nixvim
 [anthropics/skills]: https://github.com/anthropics/skills
 [canonical/openstack-agentic-skills]: https://github.com/canonical/openstack-agentic-skills
-[niri-computer-use]: https://github.com/quanchobi/niri-computer-use
+[niri-computer-use]: https://github.com/ayagmar/niri-computer-use
 [REA]: https://github.com/morluto/rea

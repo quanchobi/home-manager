@@ -32,10 +32,10 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # The fork with background desktops (users/anderson/niri-computer-use.nix);
-    # it needs Rust 1.99, so it builds against nixos-unstable.
+    # users/anderson/niri-computer-use.nix; it needs Rust 1.99, so it builds
+    # against nixos-unstable.
     niri-computer-use = {
-      url = "github:quanchobi/niri-computer-use";
+      url = "github:ayagmar/niri-computer-use";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
 
