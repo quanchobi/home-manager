@@ -36,23 +36,18 @@ in
     (pkgs.formats.toml { }).generate "niri-computer-use-policy.toml"
       {
         unrestricted = true;
-        # The host bus: snap FreeCAD exits at once on a private one, since snapd
-        # cannot create its systemd scope there.
+        # The host bus: snap apps (Blender) exit at once on a private one, since
+        # snapd cannot create their systemd scope there.
         background = {
           bus = "host";
           width = 1600;
           height = 1000;
         };
 
-        # freecad-design starts FreeCAD in the background desktop with this.
-        # app_id is what `launch` waits for; a wrong one still starts the app
-        # but reports `observed: none`.
+        # Apps agents start in the background desktop with `launch`. app_id is
+        # what `launch` waits for; a wrong one still starts the app but reports
+        # `observed: none`.
         preset = [
-          {
-            name = "freecad";
-            argv = [ "/snap/bin/freecad" ];
-            app_id = "FreeCAD";
-          }
           {
             # Qt's setDesktopFileName in src/lichii/main.cpp sets the app_id.
             name = "lichii";

@@ -90,8 +90,8 @@ latter documents. `users/anderson/rea` adds [REA]: the `rea` CLI, its MCP
 server, the `reverse-engineer-anything` skill, and the engines and tools REA
 drives (Ghidra, Kuna, JADX, Frida, firmware/capture/Android tooling). On the
 desktop, `users/anderson/desktop.nix` adds a llama.cpp provider at
-`127.0.0.1:8080`, FreeCAD/Blender/ComfyUI MCP servers, the `freecad-design`
-skill, and `users/anderson/niri-computer-use.nix`: [niri-computer-use] (the
+`127.0.0.1:8080`, SolidCraft/Blender/ComfyUI MCP servers, and
+`users/anderson/niri-computer-use.nix`: [niri-computer-use] (the
 CLI, its MCP server, its skill and its policy file), which lets agents drive
 GUI apps in a background desktop of their own.
 
@@ -107,8 +107,9 @@ config includes, so hostnames stay out of this public repo.
   survives. The merge only adds: removing a key here does not remove it from
   the file, so delete it there by hand.
 - **MCP servers are pinned.** Users declare them in `omp.mcpServers`.
-  `freecad-mcp` and `mcp-for-blender` run through `uvx` at fixed versions in
-  `desktop.nix`. Bump `freecad-mcp` together with the FreeCAD addon (same tag).
+  `solidcraft` and `mcp-for-blender` run through `uvx` at fixed versions in
+  `desktop.nix`. `solidcraft` fetches the `solidcraft-cli` binary of the same
+  release on first start and caches it in `~/.cache/solidcraft`.
 - **REA is one npm tarball.** `rea/package.nix` unpacks `rea-agents` at a fixed
   version and hash; the CLI, MCP server and skill all come from it. It runs on
   Nix's Node with no `npx`. Frida's Node bindings, the one dependency the
@@ -124,8 +125,8 @@ config includes, so hostnames stay out of this public repo.
   Ghidra is the default native engine; pick Kuna per target. IDA, Hopper and
   JEB are unfree and not configured. This adds about 3 GiB to the profile.
 - **niri-computer-use runs agents in a background desktop.** The policy file
-  turns on `[background]` with the host bus (snap FreeCAD dies on a private
-  one) and launch presets for `freecad`, `lichii`, `blender` and
+  turns on `[background]` with the host bus (snap apps die on a private one)
+  and launch presets for `lichii`, `blender` and
   `orca-slicer`. It comes from upstream's flake, built
   against `nixpkgs-unstable` for Rust 1.99. niri's own config isn't managed
   here: it must end with `include "niri-computer-use.kdl"`, and should bind the

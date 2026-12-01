@@ -10,33 +10,23 @@ let
   # From nixpkgs, so the servers don't depend on a hand-installed uv on PATH.
   uvx = lib.getExe' pkgs.uv "uvx";
 
-  # Pinned: unpinned uvx runs whatever PyPI has at each omp start. Bump
-  # freecad-mcp together with the FreeCAD addon (same tag, see SKILL.md).
-  freecadMcp = "freecad-mcp@0.1.30";
+  # Pinned: unpinned uvx runs whatever PyPI has at each omp start. The
+  # solidcraft package downloads the solidcraft-cli of its own release from
+  # GitHub on first run (checked against SHA256SUMS) into ~/.cache/solidcraft.
+  solidcraftMcp = "solidcraft@0.53.0";
   blenderMcp = "mcp-for-blender@2.2.7";
-
-  # The skill's CLI client runs on a Nix Python with the MCP SDK and starts the
-  # same pinned server as omp's mcp.json.
-  freecadSkill = pkgs.runCommand "freecad-design-skill" { } ''
-    cp -r ${./skills/freecad-design} $out
-    chmod -R u+w $out
-    substituteInPlace $out/scripts/mcp_call.py \
-      --replace-fail @python@ ${lib.getExe' (pkgs.python3.withPackages (ps: [ ps.mcp ])) "python3"} \
-      --replace-fail @uvx@ ${uvx} \
-      --replace-fail @freecadMcp@ ${freecadMcp}
-    substituteInPlace $out/SKILL.md --replace-fail @freecadMcp@ ${freecadMcp}
-    chmod +x $out/scripts/mcp_call.py
-  '';
-
 in
 {
   imports = [ ./niri-computer-use.nix ];
 
   omp.mcpServers = {
-    freecad = {
+    solidcraft = {
       type = "stdio";
       command = uvx;
-      args = [ freecadMcp ];
+      args = [
+        solidcraftMcp
+        "mcp"
+      ];
       timeout = 660000;
     };
     blender = {
@@ -70,8 +60,5 @@ in
         };
       };
     };
-
-    # Drives the FreeCAD MCP server; needs FreeCAD (snap) and niri-computer-use.
-    ".omp/agent/skills/freecad-design".source = freecadSkill;
   };
 }
