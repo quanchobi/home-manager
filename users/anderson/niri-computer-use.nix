@@ -1,7 +1,7 @@
 # niri-computer-use (github.com/ayagmar/niri-computer-use): the CLI, its MCP
-# server for omp, the skill that drives it, and the policy file. Agents get a
-# background desktop, a nested niri on a workspace of its own, so they never
-# touch the live desktop.
+# server and the skill that drives it for omp and Claude Code, and the policy
+# file. Agents get a background desktop, a nested niri on a workspace of its own,
+# so they never touch the live desktop.
 #
 # niri's config (not managed here) must end with `include "niri-computer-use.kdl"`
 # and should bind the stop key to ~/.nix-profile/bin/niri-computer-use stop.
@@ -23,13 +23,21 @@ let
     postBuild = "wrapProgram $out/bin/niri-computer-use --prefix PATH : ${lib.getBin pkgs.grim}/bin";
     inherit (unwrapped) meta;
   };
+
+  server = {
+    type = "stdio";
+    command = lib.getExe ncu;
+    args = [ "serve" ];
+  };
+
+  skill = "${ncu}/share/niri-computer-use/skills/niri-computer-use";
 in
 {
   # `status`, `stop`, `resume` and `recover` for the user and the stop key.
   home.packages = [ ncu ];
 
-  home.file.".omp/agent/skills/niri-computer-use".source =
-    "${ncu}/share/niri-computer-use/skills/niri-computer-use";
+  home.file.".omp/agent/skills/niri-computer-use".source = skill;
+  home.file.".claude/skills/niri-computer-use".source = skill;
 
   # Read once per server start: restart the omp session after a switch.
   xdg.configFile."niri-computer-use/policy.toml".source =
@@ -72,9 +80,18 @@ in
         ];
       };
 
-  omp.mcpServers.niri-computer-use = {
-    type = "stdio";
-    command = lib.getExe ncu;
-    args = [ "serve" ];
-  };
+  omp.mcpServers.niri-computer-use = server;
+
+  # Claude Code keeps user-scope MCP servers in ~/.claude.json, which it rewrites
+  # itself, so the server is merged in by name. Restart Claude Code after a switch.
+  home.activation.claudeNiriComputerUse = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    claude="$HOME/.claude.json"
+    tmp=$(mktemp)
+    if { [ -s "$claude" ] && cat "$claude" || echo '{}'; } \
+      | ${lib.getExe pkgs.jq} --argjson server ${lib.escapeShellArg (builtins.toJSON server)} \
+        '.mcpServers["niri-computer-use"] = $server' > "$tmp"; then
+      run cp "$tmp" "$claude"
+    fi
+    rm -f "$tmp"
+  '';
 }
