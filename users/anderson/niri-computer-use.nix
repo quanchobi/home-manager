@@ -1,7 +1,7 @@
 # niri-computer-use (github.com/ayagmar/niri-computer-use): the CLI, its MCP
 # server and the skill that drives it for omp and Claude Code, and the policy
-# file. Agents get a background desktop, a nested niri on a workspace of its own,
-# so they never touch the live desktop.
+# file. The server drives the live niri desktop; upstream's background desks
+# (`niri-computer-use desk start` + `serve --desk`) are opt-in and not used here.
 #
 # niri's config (not managed here) must end with `include "niri-computer-use.kdl"`
 # and should bind the stop key to ~/.nix-profile/bin/niri-computer-use stop.
@@ -44,15 +44,8 @@ in
     (pkgs.formats.toml { }).generate "niri-computer-use-policy.toml"
       {
         unrestricted = true;
-        # The host bus: snap apps (Blender) exit at once on a private one, since
-        # snapd cannot create their systemd scope there.
-        background = {
-          bus = "host";
-          width = 1600;
-          height = 1000;
-        };
 
-        # Apps agents start in the background desktop with `launch`. app_id is
+        # Apps agents start with `launch`. app_id is
         # what `launch` waits for; a wrong one still starts the app but reports
         # `observed: none`.
         preset = [
