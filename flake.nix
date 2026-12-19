@@ -39,6 +39,10 @@
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
 
+    # users/anderson/opencode.nix. Keeps its own nixpkgs: its node_modules
+    # fixed-output hash is tied to the bun version in its lock.
+    opencode.url = "github:anomalyco/opencode";
+
     openstack-agentic-skills = {
       url = "github:canonical/openstack-agentic-skills";
       flake = false;

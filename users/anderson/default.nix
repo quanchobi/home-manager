@@ -1,6 +1,7 @@
 {
   imports = [
     ../../modules/home.nix
+    ./opencode.nix
     ./rea
     ./ssh.nix
   ];

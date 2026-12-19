@@ -95,6 +95,10 @@ desktop, `users/anderson/desktop.nix` adds a llama.cpp provider at
 CLI, its MCP server, its skill and its policy file), which lets agents drive
 GUI apps in a background desktop of their own.
 
+**opencode.** `users/anderson/opencode.nix` installs [opencode] from its
+upstream flake and configures it through home-manager's `programs.opencode`
+(`settings`, `tui`, agents, commands, skills), with self-update off.
+
 **SSH.** `users/anderson/ssh.nix` sets connection multiplexing and keepalives
 only. Host blocks go in an untracked `~/.ssh/hosts`, which the generated
 config includes, so hostnames stay out of this public repo.
@@ -165,3 +169,4 @@ CI (`.github/workflows/check.yml`) runs `nix flake check` and builds every
 [canonical/openstack-agentic-skills]: https://github.com/canonical/openstack-agentic-skills
 [niri-computer-use]: https://github.com/ayagmar/niri-computer-use
 [REA]: https://github.com/morluto/rea
+[opencode]: https://github.com/anomalyco/opencode

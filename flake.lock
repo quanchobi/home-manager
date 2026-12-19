@@ -143,6 +143,22 @@
         "type": "github"
       }
     },
+    "nixpkgs_3": {
+      "locked": {
+        "lastModified": 1794840529,
+        "narHash": "sha256-ySrWnmZB5UsZTYGHHnBjllT05O5iFjElCRS+mabtfP0=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "e21fec321d73511849707a7585e4ea155ee4bf40",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixpkgs-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
     "nixvim": {
       "inputs": {
         "nixpkgs": "nixpkgs_2",
@@ -210,6 +226,24 @@
         "type": "github"
       }
     },
+    "opencode": {
+      "inputs": {
+        "nixpkgs": "nixpkgs_3"
+      },
+      "locked": {
+        "lastModified": 1797703603,
+        "narHash": "sha256-R993sqQ12dQxByVsKig1BnpENz/LP5Zmw0ca+a+0U2w=",
+        "owner": "anomalyco",
+        "repo": "opencode",
+        "rev": "398c960b27063c32aef33da7cc55211ee8e7f0d6",
+        "type": "github"
+      },
+      "original": {
+        "owner": "anomalyco",
+        "repo": "opencode",
+        "type": "github"
+      }
+    },
     "openstack-agentic-skills": {
       "flake": false,
       "locked": {
@@ -235,6 +269,7 @@
         "nixpkgs": "nixpkgs",
         "nixpkgs-unstable": "nixpkgs-unstable",
         "nixvim": "nixvim",
+        "opencode": "opencode",
         "openstack-agentic-skills": "openstack-agentic-skills",
         "tmux-agent-indicator": "tmux-agent-indicator",
         "tmux-agent-picker": "tmux-agent-picker",
